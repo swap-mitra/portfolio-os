@@ -120,12 +120,12 @@ Deploys run **only** through `.github/workflows/deploy.yml`. Nobody — human or
 
 | Trigger | Jobs that run | Result |
 |---|---|---|
-| Any push or PR to `main` | `build` | Type-check, lint, and production build must all pass |
+| Any push or PR to `main` | `build` | Type-check, lint, tests, and production build must all pass |
 | Pull request to `main` | `build` → `deploy-preview` | Vercel preview deploy; the URL is posted as a PR comment |
 | Push to `main` | `build` → `deploy-production` | Vercel production deploy (`--prod`) |
 
-`build` is the gate: both deploy jobs `needs: build`, so a type error or lint failure means
-nothing is deployed.
+`build` is the gate: both deploy jobs `needs: build`, so a type error, lint failure, or failing test
+means nothing is deployed.
 
 `public/google182455acaf8e075f.html` is Google Search Console's site-verification file. Its
 contents are fixed by Google and it has to stay reachable at the site root — deleting it
@@ -134,11 +134,10 @@ in `public/` so the build copies it verbatim; it is not a page.
 
 ### One-time setup (repo owner only — cannot be automated)
 
-The two deploy jobs need three GitHub Actions repository secrets. **They are not set yet, so
-preview and production deploys currently do not run.** The `build` job does not depend on them
-and works regardless.
+The two deploy jobs need three GitHub Actions repository secrets. They are set, so
+every push to `main` deploys the live site. The `build` job does not depend on them.
 
-To enable deploys:
+To set them up again, for a fork or a new Vercel project:
 
 1. From your own machine, in this repo: `npx vercel link` — this requires an interactive
    Vercel login, which is why it can't be scripted. It creates the Vercel project and writes
