@@ -52,6 +52,14 @@ export const experience = {
             'Replaced a legacy Outlook add-in with a React and Fluent UI web add-in with Microsoft sign-in, Graph integration, and offline caching, rolled out to more than 10,000 users.',
           ],
         },
+        {
+          name: 'Applied AI',
+          summary: 'Led the RAG quote document analyzer and the Ask Aurora in-app LLM agent.',
+          bullets: [
+            'Quote document analyzer: led development of a RAG-based analyzer on Azure OpenAI that compares insurer quote documents and recommends the best quote to brokers.',
+            "Ask Aurora: led development of an LLM agent grounded in the platform's user guide that answers user questions and guides navigation through the application.",
+          ],
+        },
       ],
     },
   ],
