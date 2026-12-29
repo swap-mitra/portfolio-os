@@ -8,6 +8,14 @@ import type { Project } from '../types/content'
 
 export const projects: Project[] = [
   {
+    id: 'heptapod-gym',
+    title: 'HEPTAPOD_GYM',
+    description:
+      'A reinforcement learning environment where LLM agents complete multi-turn tasks across REST, SQL, and SOAP systems. Scoring reads the final state of the backends rather than the transcript, so claiming success without doing the work earns nothing. Training Qwen3-4B in it with GRPO and SFT raised its pass rate from 46% to 80% on 1,000 test tasks.',
+    stack: 'Python, TRL, OpenEnv, Docker',
+    link: 'https://github.com/swap-mitra/heptapod-gym',
+  },
+  {
     id: 'flight-recorder',
     title: 'FLIGHT_RECORDER',
     description:
